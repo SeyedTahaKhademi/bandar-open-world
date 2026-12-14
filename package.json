@@ -1,0 +1,25 @@
+{
+  "name": "bandar-open-world",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && node scripts/standalone.mjs",
+    "preview": "vite preview",
+    "start": "node scripts/serve.mjs",
+    "music": "node scripts/music.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.19.0",
+    "@fontsource-variable/vazirmatn": "5.2.6",
+    "@fontsource/barlow-condensed": "5.2.6",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.180.0",
+    "prettier": "^3.6.2",
+    "typescript": "5.9.3",
+    "vite": "7.1.12"
+  }
+}
