@@ -55,4 +55,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" Bandar.html screenshot.jpg --verify-tag --title "بندر ۲ · $GITHUB_REF_NAME" --notes "توسط سید طاها خادمی · https://t.me/hooshamoozan — https://seyedtahakhademi.github.io/bandar-open-world/$GITHUB_REF_NAME/"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            for file in Bandar.html screenshot.jpg; do
+              if ! gh release view "$GITHUB_REF_NAME" --json assets --jq ".assets[].name" | grep -Fxq "$file"; then
+                gh release upload "$GITHUB_REF_NAME" "$file"
+              fi
+            done
+          else
+            gh release create "$GITHUB_REF_NAME" Bandar.html screenshot.jpg --verify-tag --title "بندر ۲ · $GITHUB_REF_NAME" --notes "توسط سید طاها خادمی · https://t.me/hooshamoozan — https://seyedtahakhademi.github.io/bandar-open-world/$GITHUB_REF_NAME/"
+          fi
