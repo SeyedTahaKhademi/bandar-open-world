@@ -1,0 +1,58 @@
+name: Publish Bandar
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: bandar-pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build and verify tag
+        run: |
+          [[ "$GITHUB_REF" =~ ^refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          npm ci
+          npm run build
+      - name: Photograph gameplay
+        run: |
+          npm install --prefix "$RUNNER_TEMP/photo" playwright-core@1.55.0
+          node scripts/serve.mjs &
+          NODE_PATH="$RUNNER_TEMP/photo/node_modules" node scripts/photo.cjs
+      - name: Archive versions
+        run: |
+          if git show-ref --verify --quiet refs/remotes/origin/pages-archive; then
+            git worktree add --detach _site origin/pages-archive
+          else
+            git worktree add --detach _site HEAD
+            git -C _site switch --orphan pages-archive
+          fi
+          node scripts/publish.mjs
+          git -C _site -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -am "Publish $GITHUB_REF_NAME" --allow-empty
+          git -C _site push origin HEAD:refs/heads/pages-archive
+          git -C _site archive HEAD | (mkdir _public && tar -x -C _public)
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _public
+      - name: Deploy
+        id: deploy
+        uses: actions/deploy-pages@v4
+      - name: Release offline copy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" Bandar.html screenshot.jpg --verify-tag --title "بندر ۲ · $GITHUB_REF_NAME" --notes "توسط سید طاها خادمی · https://t.me/hooshamoozan — https://seyedtahakhademi.github.io/bandar-open-world/$GITHUB_REF_NAME/"

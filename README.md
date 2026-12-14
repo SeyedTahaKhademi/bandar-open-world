@@ -1,4 +1,28 @@
-# BANDAR II · جعفر در بندرعباس
+توسط سید طاها خادمی · [کانال هوش‌آموزان](https://t.me/hooshamoozan)
+
+# بندر ۲ | جعفر در بندرعباس
+
+[بازی در مرورگر](https://seyedtahakhademi.github.io/bandar-open-world/) · [نسخه‌های آفلاین](https://github.com/SeyedTahaKhademi/bandar-open-world/releases)
+
+در این بازی سه‌بعدی جهان‌باز همراه جعفر از اسکله تا فرودگاه بندرعباس سفر کنید. با تاکسی مسافر برسانید، در مسابقه شرکت کنید، بین جزیره‌ها قایق برانید و با پاداش ده مأموریت خانه بخرید.
+
+![تصویر واقعی از بازی بندر](https://seyedtahakhademi.github.io/bandar-open-world/screenshot.jpg)
+
+## انتشار نسخهٔ تازه
+
+پس از ثبت تغییرات روی شاخهٔ اصلی، در بخش Releases گیت‌هاب یک برچسب تازه مثل `v2.2.0` بسازید. برای ساخت خودکار بستهٔ آفلاین، به جای ساخت دستی Release، برچسب را با دستورهای زیر از پروژه بفرستید.
+
+    npm ci
+    npm run build
+    git add -A
+    git commit -m "Update Bandar"
+    git push origin main
+    git tag v2.2.0
+    git push origin v2.2.0
+
+هر بار عدد را افزایش دهید. فرایند Publish Bandar بازی را می‌سازد، از اجرای آن عکس می‌گیرد و نسخه را در شاخهٔ pages-archive نگه می‌دارد. لینک اصلی همیشه بالاترین شماره را باز می‌کند. مسیر هر نسخه مثل [v2.1.0](https://seyedtahakhademi.github.io/bandar-open-world/v2.1.0/) ثابت می‌ماند.
+
+## اجرای آفلاین
 
 برای بازی روی **Bandar.html** دوبار کلیک کنید. از مرورگری با WebGL 2 استفاده کنید. همهٔ فونت‌ها، گرافیک، فیزیک و موسیقی داخل فایل هستند. اولین لمس یا فشردن کلید، صدا را فعال می‌کند.
 
